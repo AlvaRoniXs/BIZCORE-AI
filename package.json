@@ -1,0 +1,21 @@
+{
+  "name": "bizcore-ai",
+  "version": "0.1.0",
+  "description": "A modular business intelligence and automation plugin for Claude Code.",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs",
+    "test": "tests"
+  },
+  "scripts": {
+    "test": "node --test",
+    "validate": "node core/research/validate.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "ajv": "^8.20.0"
+  }
+}

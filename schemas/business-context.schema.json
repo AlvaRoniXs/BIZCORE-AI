@@ -1,17 +1,69 @@
-﻿{
-  "business_name": "",
-  "mission": "",
-  "main_goal": "",
-  "target_audience": "",
-  "business_areas": [
-    "social-media",
-    "ecommerce",
-    "trading-research",
-    "agency",
-    "website-development"
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://bizcore-ai.local/schemas/business-context.schema.json",
+  "title": "BIZCORE AI Business Context",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "business_name",
+    "mission",
+    "main_goal",
+    "target_audience",
+    "business_areas",
+    "current_priorities",
+    "constraints",
+    "available_resources",
+    "last_updated"
   ],
-  "current_priorities": [],
-  "constraints": [],
-  "available_resources": [],
-  "last_updated": ""
+  "properties": {
+    "business_name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "mission": {
+      "type": "string"
+    },
+    "main_goal": {
+      "type": "string"
+    },
+    "target_audience": {
+      "type": "string"
+    },
+    "business_areas": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "social-media",
+          "ecommerce",
+          "trading-research",
+          "agency",
+          "website-development"
+        ]
+      }
+    },
+    "current_priorities": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "constraints": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "available_resources": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "last_updated": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    }
+  }
 }

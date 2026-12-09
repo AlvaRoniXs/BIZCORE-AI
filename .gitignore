@@ -13,3 +13,6 @@ data/*
 .DS_Store
 Thumbs.db
 *.log
+# Node.js dependencies
+node_modules/
+

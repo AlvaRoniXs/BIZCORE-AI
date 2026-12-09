@@ -1,14 +1,91 @@
-﻿{
-  "id": "",
-  "title": "",
-  "module": "",
-  "description": "",
-  "evidence": [],
-  "assumptions": [],
-  "impact_score": 0,
-  "effort_score": 0,
-  "confidence_score": 0,
-  "risks": [],
-  "recommended_next_step": "",
-  "status": "identified"
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://bizcore-ai.local/schemas/opportunity.schema.json",
+  "title": "BIZCORE AI Opportunity",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "title",
+    "module",
+    "description",
+    "evidence",
+    "assumptions",
+    "impact_score",
+    "effort_score",
+    "confidence_score",
+    "risks",
+    "recommended_next_step",
+    "status"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "module": {
+      "type": "string",
+      "enum": [
+        "social-media",
+        "ecommerce",
+        "trading-research",
+        "agency",
+        "website-development"
+      ]
+    },
+    "description": {
+      "type": "string"
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "assumptions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "impact_score": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10
+    },
+    "effort_score": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10
+    },
+    "confidence_score": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10
+    },
+    "risks": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "recommended_next_step": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "identified",
+        "under-review",
+        "approved",
+        "in-progress",
+        "completed",
+        "rejected"
+      ]
+    }
+  }
 }

@@ -1,20 +1,113 @@
-﻿{
-  "research_id": "",
-  "question": "",
-  "module": "",
-  "research_date": "",
-  "findings": [
-    {
-      "claim": "",
-      "claim_type": "fact",
-      "source_title": "",
-      "publisher": "",
-      "url": "",
-      "publication_date": "",
-      "access_date": "",
-      "confidence": "medium"
-    }
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://bizcore-ai.local/schemas/research-record.schema.json",
+  "title": "BIZCORE AI Research Record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "research_id",
+    "question",
+    "module",
+    "research_date",
+    "findings",
+    "limitations",
+    "recommendations"
   ],
-  "limitations": [],
-  "recommendations": []
+  "properties": {
+    "research_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "question": {
+      "type": "string",
+      "minLength": 1
+    },
+    "module": {
+      "$ref": "#/definitions/module"
+    },
+    "research_date": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "claim",
+          "claim_type",
+          "source_title",
+          "publisher",
+          "url",
+          "access_date",
+          "confidence"
+        ],
+        "properties": {
+          "claim": {
+            "type": "string",
+            "minLength": 1
+          },
+          "claim_type": {
+            "type": "string",
+            "enum": [
+              "fact",
+              "source-claim",
+              "assumption",
+              "interpretation"
+            ]
+          },
+          "source_title": {
+            "type": "string"
+          },
+          "publisher": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string",
+            "minLength": 1
+          },
+          "publication_date": {
+            "type": "string"
+          },
+          "access_date": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "confidence": {
+            "type": "string",
+            "enum": [
+              "low",
+              "medium",
+              "high"
+            ]
+          }
+        }
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "recommendations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "definitions": {
+    "module": {
+      "type": "string",
+      "enum": [
+        "social-media",
+        "ecommerce",
+        "trading-research",
+        "agency",
+        "website-development"
+      ]
+    }
+  }
 }
