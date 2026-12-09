@@ -1,0 +1,15 @@
+# Secrets and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Local business data
+data/*
+!data/business.example.json
+
+# Local files
+.DS_Store
+Thumbs.db
+*.log

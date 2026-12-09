@@ -1,0 +1,20 @@
+﻿{
+  "research_id": "",
+  "question": "",
+  "module": "",
+  "research_date": "",
+  "findings": [
+    {
+      "claim": "",
+      "claim_type": "fact",
+      "source_title": "",
+      "publisher": "",
+      "url": "",
+      "publication_date": "",
+      "access_date": "",
+      "confidence": "medium"
+    }
+  ],
+  "limitations": [],
+  "recommendations": []
+}
