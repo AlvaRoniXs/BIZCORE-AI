@@ -1,0 +1,14 @@
+{
+  "name": "bizcore-ai-marketplace",
+  "description": "Open-source business intelligence and automation plugins for Claude Code.",
+  "owner": {
+    "name": "AlvaRoniXs"
+  },
+  "plugins": [
+    {
+      "name": "bizcore-ai",
+      "source": ".",
+      "description": "A modular business intelligence and automation plugin with specialized agents, skills, and research workflows."
+    }
+  ]
+}
