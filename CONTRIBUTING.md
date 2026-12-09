@@ -1,4 +1,4 @@
-﻿# Contributing to BIZCORE-AI
+# Contributing to BIZCORE-AI
 
 Thank you for your interest in contributing to BIZCORE-AI.
 
@@ -31,7 +31,7 @@ npm test
 Run validation:
 
 ```bash
-npm run validate
+npm run validate -- business path/to/business.json
 ```
 
 ## Contribution principles
