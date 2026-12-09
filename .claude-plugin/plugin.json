@@ -1,5 +1,8 @@
 {
-  "name": "bizcore-ai",
-  "version": "0.1.0",
-  "description": "A modular business intelligence and automation plugin for Claude Code."
+    "name":  "bizcore-ai",
+    "version":  "0.1.0",
+    "description":  "A modular business intelligence and automation plugin for Claude Code.",
+    "author":  {
+                   "name":  "BIZCORE-AI contributors"
+               }
 }
