@@ -2,25 +2,51 @@
 
 **An open-source business intelligence and automation plugin for Claude Code.**
 
-BIZCORE-AI is a modular business assistant designed to support research, strategic planning, analysis and operational workflows through specialized agents and skills.
+BIZCORE-AI is a modular business assistant for research, strategic planning, analysis, and operational workflows. It is designed as a Claude Code plugin, not as a standalone chatbot.
 
-It is built as a Claude Code plugin, not as a standalone chatbot.
+## Install
+
+Requirements: [Claude Code](https://docs.anthropic.com/en/docs/claude-code/overview) with plugin support.
+
+In a terminal, run:
+
+```bash
+claude plugin marketplace add AlvaRoniXs/BIZCORE-AI
+claude plugin install bizcore-ai@bizcore-ai-marketplace
+```
+
+Or, from inside a Claude Code session, run:
+
+```text
+/plugin marketplace add AlvaRoniXs/BIZCORE-AI
+/plugin install bizcore-ai@bizcore-ai-marketplace
+```
+
+After installation, restart Claude Code if the plugin is not active yet. Check the installation with:
+
+```bash
+claude plugin list
+```
+
+To update the marketplace later:
+
+```bash
+claude plugin marketplace update bizcore-ai-marketplace
+```
+
+To try the repository locally without installing it permanently, clone the repository and run `claude --plugin-dir .` from its root.
 
 ## Features
 
-### Modular business intelligence
+### Business modules
 
-BIZCORE-AI is organized into specialized business modules:
-
-- **Social Media Intelligence** â€“ research and content strategy.
-- **E-commerce Intelligence** â€“ market, product and competitor research.
-- **Trading Research** â€“ market research and historical analysis only.
-- **Agency Management** â€“ business strategy and operational planning.
-- **Website Development** â€“ website architecture and technical planning.
+- **Social Media Intelligence** - research and content strategy.
+- **E-commerce Intelligence** - market, product, and competitor research.
+- **Trading Research** - market research and historical analysis only.
+- **Agency Management** - business strategy and operational planning.
+- **Website Development** - website architecture and technical planning.
 
 ### Specialized agents
-
-The project includes specialized agents for:
 
 - Business strategy
 - Research and market analysis
@@ -32,8 +58,6 @@ The project includes specialized agents for:
 
 ### Skills
 
-Available skills include:
-
 - Overview
 - Analysis
 - Opportunities
@@ -43,7 +67,7 @@ Available skills include:
 - Weekly reviews
 - Web research
 
-### Research foundation
+## Research foundation
 
 The current research foundation provides:
 
@@ -54,36 +78,18 @@ The current research foundation provides:
 - A provider-independent research pipeline.
 - Automated tests.
 
-## Project structure
+## Development
 
-```text
-.claude-plugin/   Claude Code plugin manifest
-agents/           Specialized business agents
-core/             Shared logic and research infrastructure
-data/             Public example data
-schemas/          JSON data schemas
-skills/           Claude Code skills
-tests/            Automated tests
-```
+Requirements:
 
-## Requirements
-
-- Claude Code with plugin support.
 - Node.js 22 or newer.
 - npm.
-
-## Development setup
 
 Clone the repository:
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/BIZCORE-AI.git
+git clone https://github.com/AlvaRoniXs/BIZCORE-AI.git
 cd BIZCORE-AI
-```
-
-Install dependencies:
-
-```bash
 npm install
 ```
 
@@ -93,57 +99,38 @@ Run the test suite:
 npm test
 ```
 
-Run the research validator:
+Validate a research record:
 
 ```bash
 npm run validate -- research path/to/record.json
 ```
 
-The validator supports these data types:
-
-- `business`
-- `research`
-- `opportunity`
-
-## Research CLI
-
-List stored research records:
+Research CLI:
 
 ```bash
 npm run research -- list
-```
-
-Retrieve a research record:
-
-```bash
 npm run research -- get RES-001
-```
-
-Save a research record:
-
-```bash
 npm run research -- save path/to/record.json
 ```
 
-Research records are validated before they are stored.
+Supported validation types are `business`, `research`, and `opportunity`. Research records are validated before they are stored.
 
-## Claude Code plugin
-
-BIZCORE-AI is designed to work within Claude Code.
-
-The plugin manifest is located at:
+## Project structure
 
 ```text
-.claude-plugin/plugin.json
+.claude-plugin/   Claude Code plugin and marketplace manifests
+agents/           Specialized business agents
+core/             Shared logic and research infrastructure
+data/             Public example data
+schemas/          JSON data schemas
+skills/           Claude Code skills
+tests/            Automated tests
+.github/          CI workflows
 ```
-
-Plugin installation and marketplace distribution documentation will be expanded as the project moves toward its first public release.
 
 ## Safety principles
 
-BIZCORE-AI is designed with explicit approval boundaries.
-
-It must not independently:
+BIZCORE-AI must not independently:
 
 - Execute financial trades.
 - Spend money or purchase products.
@@ -151,19 +138,19 @@ It must not independently:
 - Contact third parties.
 - Perform destructive production changes.
 
-External actions require explicit user approval.
+External actions require explicit user approval. Research outputs must distinguish verified facts, source claims, assumptions, and interpretations. The system must not fabricate sources, metrics, or research findings.
 
-Research outputs must distinguish verified facts, source claims, assumptions and interpretations. The system must never fabricate sources, metrics or research findings.
-
-## Open source
-
-BIZCORE-AI is distributed under the MIT License.
+## Contributing
 
 Contributions are welcome. Please read:
 
 - [Contributing Guidelines](CONTRIBUTING.md)
 - [Security Policy](SECURITY.md)
 - [Code of Conduct](CODE_OF_CONDUCT.md)
+
+## License
+
+BIZCORE-AI is distributed under the [MIT License](LICENSE).
 
 ## Roadmap
 
@@ -174,17 +161,15 @@ Contributions are welcome. Please read:
 - [x] Research command-line interface.
 - [x] Provider-independent research pipeline.
 - [x] Automated research tests.
+- [x] GitHub Actions CI.
+- [x] Initial public release (v0.1.0).
 - [ ] Expand automated test coverage.
-- [ ] Improve plugin installation documentation.
-- [ ] Add continuous integration with GitHub Actions.
-- [ ] Expand research provider integrations.
-- [ ] Develop additional business modules.
+- [ ] Add research provider integrations.
+- [ ] Expand business modules.
 
 ## Project status
 
-**Early development â€“ version 0.1.0**
-
-Interfaces and features may change as the project evolves.
+**Early development - version 0.1.0.** Interfaces and features may change as the project evolves.
 
 ---
 
