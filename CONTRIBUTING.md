@@ -13,7 +13,7 @@ Thank you for your interest in contributing to BIZCORE-AI.
 ## Development setup
 
 Requirements:
-- Node.js 20 or newer
+- Node.js 22 or newer
 - npm
 
 Install dependencies:

@@ -12,11 +12,11 @@ It is built as a Claude Code plugin, not as a standalone chatbot.
 
 BIZCORE-AI is organized into specialized business modules:
 
-- **Social Media Intelligence** – research and content strategy.
-- **E-commerce Intelligence** – market, product and competitor research.
-- **Trading Research** – market research and historical analysis only.
-- **Agency Management** – business strategy and operational planning.
-- **Website Development** – website architecture and technical planning.
+- **Social Media Intelligence** â€“ research and content strategy.
+- **E-commerce Intelligence** â€“ market, product and competitor research.
+- **Trading Research** â€“ market research and historical analysis only.
+- **Agency Management** â€“ business strategy and operational planning.
+- **Website Development** â€“ website architecture and technical planning.
 
 ### Specialized agents
 
@@ -69,7 +69,7 @@ tests/            Automated tests
 ## Requirements
 
 - Claude Code with plugin support.
-- Node.js 20 or newer.
+- Node.js 22 or newer.
 - npm.
 
 ## Development setup
@@ -182,7 +182,7 @@ Contributions are welcome. Please read:
 
 ## Project status
 
-**Early development – version 0.1.0**
+**Early development â€“ version 0.1.0**
 
 Interfaces and features may change as the project evolves.
 
